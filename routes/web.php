@@ -55,7 +55,7 @@ Route::post('/video-editing', function () {
         'title' => ['required', 'string', 'max:255'],
         'description' => ['nullable', 'string'],
         'videos_count' => ['required', 'integer', 'min:1', 'max:100'],
-        'image' => ['nullable', 'image', 'max:2048'],
+        'image' => ['nullable', 'image'],
     ]);
 
     $baseSlug = Str::slug($data['title']);
@@ -76,7 +76,7 @@ Route::post('/video-editing', function () {
         'title' => $data['title'],
         'description' => $data['description'] ?? null,
         'videos_count' => (int) $data['videos_count'],
-        'color_class' => 'from-indigo-400 to-indigo-600',
+        'color_class' => null,
         'image_path' => $imagePath,
         'status' => 'active',
     ]);
@@ -108,7 +108,7 @@ Route::put('/video-editing/{id}', function (string $id) {
         'title' => ['required', 'string', 'max:255'],
         'description' => ['nullable', 'string'],
         'videos_count' => ['required', 'integer', 'min:1', 'max:100'],
-        'image' => ['nullable', 'image', 'max:2048'],
+        'image' => ['nullable', 'image'],
     ]);
 
     $oldCount = (int) $project->videos_count;

@@ -15,10 +15,21 @@
             <!-- Hero Image -->
             <div class="h-64 relative overflow-hidden">
                 @if($project->image_path)
-                    <img src="{{ asset('storage/'.$project->image_path) }}" alt="{{ $project->title }}" class="h-full w-full object-cover" />
-                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30"></div>
+                    <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('{{ asset('storage/'.$project->image_path) }}');"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/35"></div>
                 @else
-                    <div class="absolute inset-0 bg-gradient-to-br {{ $project->color_class }}"></div>
+                    @php
+                        $fallbackColors = [
+                            'from-purple-400 to-purple-600',
+                            'from-blue-400 to-blue-600',
+                            'from-pink-400 to-pink-600',
+                            'from-orange-400 to-orange-600',
+                            'from-teal-400 to-teal-600',
+                            'from-indigo-400 to-indigo-600',
+                        ];
+                        $fallbackColor = $project->color_class ?: $fallbackColors[abs(crc32($project->slug ?? (string) $project->id)) % count($fallbackColors)];
+                    @endphp
+                    <div class="absolute inset-0 bg-gradient-to-br {{ $fallbackColor }}"></div>
                     <svg class="absolute inset-0 h-full w-full object-cover" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
                         <defs>
                             <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">

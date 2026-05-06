@@ -15,15 +15,26 @@
         <!-- Quest Cards Grid -->
         <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             @forelse(($projects ?? []) as $project)
+                @php
+                    $fallbackColors = [
+                        'from-purple-400 to-purple-600',
+                        'from-blue-400 to-blue-600',
+                        'from-pink-400 to-pink-600',
+                        'from-orange-400 to-orange-600',
+                        'from-teal-400 to-teal-600',
+                        'from-indigo-400 to-indigo-600',
+                    ];
+                    $fallbackColor = $project->color_class ?: $fallbackColors[abs(crc32($project->slug ?? (string) $project->id)) % count($fallbackColors)];
+                @endphp
                 <div class="relative bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow hover:border-emerald-300 group">
                     <a href="/video-editing/{{ $project->slug }}" class="block cursor-pointer">
                         <!-- Image Section (1/3) -->
                         <div class="h-32 relative overflow-hidden">
                             @if($project->image_path)
-                                <img src="{{ asset('storage/'.$project->image_path) }}" alt="{{ $project->title }}" class="h-full w-full object-cover" />
-                                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20"></div>
+                                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('{{ asset('storage/'.$project->image_path) }}');"></div>
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25"></div>
                             @else
-                                <div class="absolute inset-0 bg-gradient-to-br {{ $project->color_class }}"></div>
+                                <div class="absolute inset-0 bg-gradient-to-br {{ $fallbackColor }}"></div>
                                 <svg class="absolute inset-0 h-full w-full object-cover" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
                                     <rect width="400" height="300" fill="rgba(255,255,255,0.06)"/>
                                     <circle cx="200" cy="150" r="80" fill="rgba(255,255,255,0.08)"/>
@@ -108,7 +119,7 @@
                                 accept="image/*"
                                 class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800"
                             />
-                            <p class="mt-2 text-xs text-slate-500">Upload baru untuk mengganti cover. PNG/JPG/WebP, max 2MB.</p>
+                            <p class="mt-2 text-xs text-slate-500">Upload baru untuk mengganti cover. PNG/JPG/WebP.</p>
                         </div>
 
                         <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
@@ -227,7 +238,7 @@
                     accept="image/*"
                     class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 file:mr-4 file:rounded-lg file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-800"
                 />
-                <p class="mt-2 text-xs text-slate-500">Optional. PNG/JPG/WebP, max 2MB.</p>
+                <p class="mt-2 text-xs text-slate-500">Optional. PNG/JPG/WebP.</p>
             </div>
 
             <!-- Action Buttons -->
